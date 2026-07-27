@@ -1,0 +1,21 @@
+Part 0 Number 4)
+All 5 of the checks failed. The exit code is the number 1. The customer would notice the 
+outage before the engineer if it is being monitored manually but normally it is an 
+automated polling.
+
+Part 1 Rs table)
+
+| System                                | Defense                                                                                                                                                                                                        |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Front-desk website – Rehost**       | The website only contains static HTML, CSS, and JavaScript files, so it can be moved to Amazon S3 without changing the code. This makes rehosting the simplest and most cost-effective option.                 |
+| **Support ticket service – Refactor** | The support ticket service was rebuilt using API Gateway, Lambda, and DynamoDB instead of moving the old server. Since the application was redesigned to use cloud services, refactoring is the best fit.      |
+| **The office computer – Retire**      | Once the website and support ticket service have been migrated, the office computer is no longer needed. Retiring it avoids paying to maintain hardware that is no longer being used.                          |
+| **Payroll – Repurchase**              | There are already reliable payroll services available, so it makes more sense to use one of those instead of maintaining a spreadsheet. This saves time and reduces the amount of work for the business owner. |
+| **The fax-order workflow – Retire**   | The fax system is rarely used since almost all customers order in other ways. Because it provides very little value, retiring it is a better option than migrating it.                                         |
+| **POS terminal – Retain**             | The POS system is already working well and is managed by the vendor. Since the contract is still active, there is no reason to replace or migrate it right now.                                                |
+
+Part 3a number 2)
+Versioning should be enabled before making any risky changes because it only saves 
+versions from the point that it is turned on. If you enable it after the deployment, 
+you won't have a copy of the working version to roll back to if something goes wrong.
+
