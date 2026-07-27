@@ -1,0 +1,41 @@
+RUNBOOK – Sandpiper Front Desk: Deploy, Detect Failure, and Roll Back
+
+Website: http://YOUR-BUCKET.s3-website-us-east-1.amazonaws.com
+(Replace YOUR-BUCKET below with your own bucket's website endpoint before running any commands.)
+
+1. Pre-Checks
+Make sure bucket versioning is enabled in the S3 bucket under Properties > Bucket Versioning. If it isn't enabled, turn it on before continuing.
+Run git status and make sure there are no uncommitted changes before editing site/status.json.
+2. Deploy the New Version
+Open site/status.json.
+Update the version number and banner message, then save the file.
+Check that the JSON is valid by running:
+node -e "JSON.parse(require('fs').readFileSync('site/status.json'))"
+4. Commit the changes.
+git add site/status.json
+git commit -m "Ship release 1.1.0"
+Upload status.json to the S3 bucket and replace the existing file.
+3. Verify the Deployment
+Run:
+node monitor.mjs http://YOUR-BUCKET.s3-website-us-east-1.amazonaws.com --expect-version=1.1.0
+(Replace YOUR-BUCKET with your own bucket's website endpoint.)
+If the monitor shows:
+RESULT 6 passed, 0 failed -> SITE HEALTHY
+the deployment was successful.
+4. When to Roll Back
+If the monitor shows:
+FAIL status-valid-json status.json is not valid JSON
+RESULT 3 passed, 3 failed -> SITE UNHEALTHY
+then the deployment failed and you should roll back.
+5. Roll Back
+Open the S3 bucket.
+Open status.json and show the object versions.
+Delete the newest version of the file.
+The previous version will automatically become the current version.
+6. Verify the Rollback
+Run the monitor command again.
+node monitor.mjs http://YOUR-BUCKET.s3-website-us-east-1.amazonaws.com --expect-version=1.1.0
+(Replace YOUR-BUCKET with your own bucket's website endpoint.)
+If the monitor shows:
+RESULT 6 passed, 0 failed -> SITE HEALTHY
+the rollback was successful. If it still fails, repeat the rollback steps and remove the next newest version.

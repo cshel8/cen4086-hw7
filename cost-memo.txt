@@ -1,0 +1,47 @@
+Part 5 - The bill: measured service, measured
+
+Step 1)
+Total GET requests/month
+60,000 page views/month x 3 GET requests/view = 180,000 GET requests/month
+Total GB transferred out/month
+60,000 views/month x 120 KB/view = 7,200,000 KB/month
+Convert KB to MB
+7,200,000 KB / 1,000 = 7,200 MB/month
+Convert MB to GB = 7,200 MB / 1,000 = 7.2 GB/month
+Total GB stored
+1 MB / 1000 = 0.001 GB
+
+Step 2)
+Storage: S3 Standard storage costs $0.0230/GB-month. With only 0.001 GB stored, 
+the calculation is:
+$0.0230 × 0.001 GB = $0.000023/month → rounds to $0.00
+Data transfer out: AWS charges $0.09/GB after the first 100 GB/month free allowance. 
+Since Sandpiper only transfers 7.2 GB/month, it stays completely within that free tier, 
+resulting in a cost of $0.00.
+
+Requests: GET requests cost $0.0004 per 1,000 requests. With 180,000 GET requests:
+180,000 ÷ 1,000 × $0.0004 = $0.072/month
+Requests are the only line item that creates a real cost. Storage is effectively 
+nothing because the website is only a few small static files, and data transfer is 
+free because the monthly usage is well below AWS's 100 GB free allowance. The total 
+estimated cost is therefore about $0.07/month.
+
+Step 3)
+The office computer may seem cheaper because there is no monthly hosting bill, but it 
+still has costs and limitations. It uses electricity running 24/7, the hardware can 
+eventually fail, and as seen in Part 0, the website goes offline anytime the machine 
+is rebooted, crashes, or has an issue. There is also no built-in rollback or recovery 
+process if something goes wrong.
+
+The main advantage of S3 is not that it saves a large amount of money compared to the 
+office computer. Both options are relatively inexpensive at this scale. The bigger 
+difference is that S3 makes the costs and reliability more predictable. Instead of 
+relying on a single computer that could fail without warning, S3 provides a monitored 
+and recoverable setup with consistent pricing, version-based rollback, and the ability 
+to handle increased traffic without manual intervention.
+
+Step 4)
+If a viral post increased traffic by 100× overnight, the S3 site would automatically 
+scale with the increased usage and cost around $60–$70/month, while the office 
+computer would likely become overwhelmed by the traffic and require manual 
+intervention to recover.

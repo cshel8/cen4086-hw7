@@ -19,3 +19,97 @@ Versioning should be enabled before making any risky changes because it only sav
 versions from the point that it is turned on. If you enable it after the deployment, 
 you won't have a copy of the working version to roll back to if something goes wrong.
 
+Part 3B number 3)
+Check 3 only confirms that the status file exists and that the site is up. Check 6 
+confirms that the new version of the site was actually deployed. The site can still be 
+running the old version, so check 6 makes sure the deployment was successful instead 
+of only confirming that the site is reachable.
+
+Part 3C Monitor Target)
+MONITOR TARGET  http://sandpiper-frontdesk-cs-1234.s3-website-us-east-1.amazonaws.com
+PASS  front-page-reachable   GET / returned HTTP 200 (expected 200)
+PASS  front-page-content     page body contains the marker "Sandpiper Surf Supply"
+PASS  status-reachable       GET /status.json returned HTTP 200 (expected 200)
+PASS  status-valid-json      status.json parsed cleanly
+PASS  status-service-name    service is "sandpiper-front-desk" (expected "sandpiper-front-desk")
+PASS  status-version         live version is "1.1.0" (expected "1.1.0")
+RESULT  6 passed, 0 failed → SITE HEALTHY
+
+MONITOR TARGET  http://sandpiper-frontdesk-cs-1234.s3-website-us-east-1.amazonaws.com
+PASS  front-page-reachable   GET / returned HTTP 200 (expected 200)
+PASS  front-page-content     page body contains the marker "Sandpiper Surf Supply"
+PASS  status-reachable       GET /status.json returned HTTP 200 (expected 200)
+FAIL  status-valid-json      status.json is not valid JSON — a broken or partial deploy
+FAIL  status-service-name    skipped identity comparison because the JSON did not parse
+RESULT  3 passed, 2 failed → SITE UNHEALTHY
+
+Part 3C number 2)
+MONITOR TARGET  http://sandpiper-frontdesk-cs-1234.s3-website-us-east-1.amazonaws.com
+PASS  front-page-reachable   GET / returned HTTP 200 (expected 200)
+PASS  front-page-content     page body contains the marker "Sandpiper Surf Supply"
+PASS  status-reachable       GET /status.json returned HTTP 200 (expected 200)
+FAIL  status-valid-json      status.json is not valid JSON — a broken or partial deploy
+FAIL  status-service-name    skipped identity comparison because the JSON did not parse
+FAIL  status-version         skipped version comparison because the JSON did not parse
+RESULT  3 passed, 3 failed → SITE UNHEALTHY
+
+The failure message shows that the issue is only with the status.json file and not the 
+whole website. Since the home page is still working, the engineer can focus on 
+re-uploading that file instead of spending time troubleshooting the entire deployment.
+
+Part 3C number 3)
+A blank page doesn't tell the customer anything. They wouldn't know if the problem is 
+their internet connection, if the business is closed, or if something went wrong with 
+the website. The fallback banner is better because it lets the customer know there is 
+a problem and gives them another way to contact the business, like calling or emailing 
+the front desk. However, the banner does not automatically notify anyone since it only 
+appears in the customer's browser. The monitor is what is meant to alert someone 
+because its exit code can be used by a scheduler or alerting system. If there isn't a 
+scheduler set up, customers will see the banner first, and the business may not know 
+about the problem until the monitor is run or a customer reports it.
+
+Part 3D number 3)
+MONITOR TARGET  http://sandpiper-frontdesk-cs-1234.s3-website-us-east-1.amazonaws.com
+PASS  front-page-reachable   GET / returned HTTP 200 (expected 200)
+PASS  front-page-content     page body contains the marker "Sandpiper Surf Supply"
+PASS  status-reachable       GET /status.json returned HTTP 200 (expected 200)
+PASS  status-valid-json      status.json parsed cleanly
+PASS  status-service-name    service is "sandpiper-front-desk" (expected "sandpiper-front-desk")
+PASS  status-version         live version is "1.1.0" (expected "1.1.0")
+RESULT  6 passed, 0 failed → SITE HEALTHY
+
+Part 4A number 2)
+Without tags, finance can see the overall S3 cost, but they have no way to tell what 
+application, environment, or team is creating that cost. If there are fifty untagged 
+buckets, they cannot easily answer questions like “how much is production costing us 
+compared to dev/test?” or “which team should be responsible for this cost?” Adding 
+tags like the application name and environment to each bucket gives them the 
+information needed to break down the costs and properly assign them for chargeback.
+
+Part 4B)
+Thirty days would be too short if a bug is not immediately visible to customers or 
+detected by automated checks. For example, a wrong price or outdated banner text may 
+not be noticed until a customer happens to visit that page weeks later. If the issue 
+is discovered on day 35, the noncurrent version containing the correct content has 
+already been permanently deleted, meaning there is no longer a version available to 
+roll back to.
+
+Part 6 number 1)
+Screenshot showing it get removed.
+
+Part 6 number 2)
+Screenshot shwoing the Bucket is deleted.
+
+Part 6 number 3)
+The lab started with $100.00 in AWS credits, but no checkpoint was recorded at the 
+beginning of this session, so the exact starting balance for this specific lab is 
+unknown. The current remaining balance is $91.27, meaning $8.73 has been used across 
+the account to date. This usage may include costs from previous coursework, such as 
+HW6, in addition to this lab. The lab session was then ended.
+
+Part 6 number 4)
+System #3 from the disposition table (the office computer) was marked as Retire in 
+Part 1. Now that the front-desk site is fully hosted through S3, the local serve.mjs 
+script is no longer needed. The site's availability no longer depends on the legacy 
+machine, so serve.mjs has been retired and system #3 has officially exited the 
+portfolio as planned.
